@@ -57,7 +57,7 @@ as a Vvveb plugin (see Acknowledgements).
    Use your Vvveb folder; the Cron setup tab shows the exact command. If `php` isn't found, use the full path, e.g.
    `/opt/cpanel/ea-php83/root/usr/bin/php`. Run it once by hand: it prints `file-integrity-monitor-scan: {...}`.
 3. Open Tools › File integrity. On the Settings tab, check the folders, exclusions, alert email and frequency.
-4. Make sure the site is clean (e.g. run an Imunify360 scan first), then click **Create baseline** on the Files tab.
+4. Make sure the site is clean (e.g. run a malware scan first, such as Imunify360 if your hosting has it), then click **Create baseline** on the Files tab.
    You'll get a "Baseline created" email.
 
 ## Day-to-day
@@ -104,8 +104,8 @@ is always for sale and in stock. Each check leaves two abandoned carts.
 **Limits:** it sees what your server sends to any visitor. It can't see changes made only for some visitors by
 location or browser, or inside the customer's browser by an extension. It can't see the payment provider's own
 iframe content (that's the provider's responsibility). Keep CSP reporting on (CSP Manager) for what real browsers see.
-If the check fails with a connection error on a server behind a firewall or Imunify360, allow the server's own IP
-address to reach the site.
+If the check fails with a connection error, a firewall (or Imunify360, if installed on your hosting) may be blocking the
+server's requests to its own site: allow the server's own IP address.
 
 ## Default exclusions
 
@@ -170,8 +170,8 @@ Deactivating or deleting the plugin leaves this folder in place, so the record i
     confirm that their site isn't susceptible to script attacks that could affect the payment process. PCI FAQ 1588
     allows doing that with techniques like those for 6.4.3 and 11.6.1 (this plugin's checkout page check and CSP
     Manager) or with written confirmation from the payment provider. Check with your acquirer or QSA.
-- **Imunify360** scans for known malware and can clean or quarantine files. This plugin is complementary: it reports
-  *any* change, including ones Imunify makes, so expect an alert after Imunify cleans a file.
+- **Imunify360**, if installed on your hosting, scans for known malware and can clean or quarantine files. This plugin
+  is complementary: it reports *any* change, including ones Imunify360 makes, so expect an alert after it cleans a file.
 
 ## Version history
 

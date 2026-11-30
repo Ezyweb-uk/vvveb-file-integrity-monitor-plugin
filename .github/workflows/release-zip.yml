@@ -1,0 +1,43 @@
+name: Release zip
+
+# Builds <slug>.zip (a single folder named after the plugin slug, as Vvveb's installer requires)
+# and attaches it to the release.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build, e.g. v0.3"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Read slug and version from plugin.php
+        id: info
+        run: |
+          slug=$(sed -n 's/^Slug:[[:space:]]*//p' plugin.php | tr -d '\r[:space:]')
+          version=$(sed -n 's/^Version:[[:space:]]*//p' plugin.php | tr -d '\r[:space:]')
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          if [ "$TAG" != "v$version" ]; then
+            echo "::warning::Tag $TAG does not match plugin.php Version: $version"
+          fi
+
+      - name: Build zip
+        run: git archive --format=zip --prefix=${{ steps.info.outputs.slug }}/ -o ${{ steps.info.outputs.slug }}.zip HEAD
+
+      - name: Attach to release
+        run: gh release upload "$TAG" "${{ steps.info.outputs.slug }}.zip" --clobber

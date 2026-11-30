@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+ File Integrity Monitor for Vvveb
+ Copyright (C) 2022  Ziadin Givan (page layout from the Vvveb payment plugin)
+ Copyright (C) 2026  Ezyweb.uk
+ Licensed under the GNU Affero General Public License v3 or later, see the LICENSE file
+-->
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="icon" href="/favicon.ico">
+
+  <base href="">
+
+  <title>Vvveb - File integrity</title>
+
+  <link href="css/admin.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <div id="container">
+
+    <aside class="sidebar" data-v-copy-from="index.html,.sidebar"></aside>
+
+    <main>
+
+      <header class="clearfix top-header" data-v-copy-from="index.html,.top-header">
+      </header>
+
+      <header class="actions">
+        <div class="title">
+          <h4 class="text-muted mt-2">
+            <svg class="svg-icon la-lg" aria-hidden="true"><use href="/admin/default/img/icons.svg#shield"></use></svg>
+            File integrity
+          </h4>
+        </div>
+        <div class="btns">
+          <a href="{$this.adminPath}index.php?module=plugin/plugins" title="Plugins list" class="btn btn-icon btn-outline-secondary">
+            <svg class="svg-icon" aria-hidden="true"><use href="/admin/default/img/icons.svg#arrow-left"></use></svg><span>Plugins list</span>
+          </a>
+        </div>
+      </header>
+
+      <div>
+        <section id="main-content">
+
+          <div class="notifications" data-v-notifications data-v-copy-from="index.html,.notifications"></div>
+
+          <section class="content clearfix px-4" data-fim-content>
+            File integrity monitor
+          </section>
+
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/popper.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script id="admin-js" type="module" src="/js/admin.js"></script>
+  <script id="functions-js" src="/js/admin/functions.js"></script>
+
+</body>
+
+</html>
